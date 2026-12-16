@@ -19,3 +19,8 @@ test('duplicate headers are rejected', () => {
 test('unterminated quotes are rejected', () => {
   assert.throws(() => parseCSV('id\n"abc'), /Unclosed/)
 })
+
+test('reject ambiguous delimiters and distinguish date columns', () => {
+  for (const sep of ['', '::', '"', '\n']) assert.throws(() => parseCSV('x', sep))
+  assert.equal(audit('candidate,startDate\nAda,2025-02-29').issues.length, 1)
+})
