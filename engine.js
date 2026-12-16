@@ -1,5 +1,7 @@
 'use strict';
 function parseCSV(text, delimiter = ',') {
+  if (typeof delimiter !== 'string' || delimiter.length !== 1 || /["\r\n]/.test(delimiter))
+    throw new Error('Use one delimiter character other than a quote or line break');
   text = text.replace(/^\uFEFF/, '');
   const rows = [];
   let row = [], field = '', quoted = false, closed = false;
@@ -31,7 +33,7 @@ function audit(text, delimiter = ',', key = '') {
   if (!header || !rows.length) throw new Error('Include a header and at least one data row');
   const names = header.map(s => s.trim());
   if (names.includes('') || new Set(names).size !== names.length) throw new Error('Use unique, nonempty column names');
-  const index = key ? names.indexOf(key) : 0;
+  const index = key ? names.indexOf(key.trim()) : 0;
   if (index < 0) throw new Error('Key column not found');
   const keys = new Map(), issues = [], flagged = new Set();
   rows.forEach((row, i) => {
@@ -49,7 +51,7 @@ function audit(text, delimiter = ',', key = '') {
         else keys.set(value, record);
       }
       if (/email$/i.test(name) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) flag(name, 'Invalid email format');
-      if (/date$/i.test(name)) {
+      if (/(?:^|[^a-z])date$/.test(name.toLowerCase()) || /(?:Date|DATE)$/.test(name)) {
         const date = new Date(value + 'T00:00:00Z');
         if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || isNaN(date.getTime()) || date.toISOString().slice(0,10) !== value) flag(name, 'Invalid ISO date');
       }
