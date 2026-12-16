@@ -24,3 +24,11 @@ test('reject ambiguous delimiters and distinguish date columns', () => {
   for (const sep of ['', '::', '"', '\n']) assert.throws(() => parseCSV('x', sep))
   assert.equal(audit('candidate,startDate\nAda,2025-02-29').issues.length, 1)
 })
+
+test('audit piped data with custom delimiter and key', () => {
+  const result = require('node:child_process').spawnSync(process.execPath,
+    [require.resolve('./engine.js'), '-', ';', 'name'],
+    {input:'id;name\n1;Ada\n2;Ada',encoding:'utf8'})
+  assert.equal(result.status,1)
+  assert.equal(JSON.parse(result.stdout).flagged,1)
+})
