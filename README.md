@@ -2,6 +2,10 @@
 
 Audit a CSV before importing it. The report counts affected records separately from individual issues so a single bad row cannot inflate the rejected row count.
 
+## Pipeline usage
+
+Pipe CSV with `node engine.js -`. For semicolon data keyed by name, use `node engine.js - ';' name`. Input is still parsed in memory.
+
 ## Reproduce two errors in one row
 
 Run from the repository root with Node.js 22+ and Bash. No package installation is required.
