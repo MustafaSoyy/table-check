@@ -64,7 +64,7 @@ if (typeof module !== 'undefined') {
   module.exports = {audit, parseCSV};
   if (require.main === module) {
     try {
-      const data = require('node:fs').readFileSync(process.argv[2], 'utf8');
+      const data = require('node:fs').readFileSync(process.argv[2] === '-' ? 0 : process.argv[2], 'utf8');
       const result = audit(data, process.argv[3], process.argv[4]);
       console.log(JSON.stringify(result, null, 2));
       process.exitCode = result.flagged ? 1 : 0;
