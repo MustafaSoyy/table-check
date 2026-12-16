@@ -18,7 +18,7 @@ The command intentionally exits with **1**. Of two data rows, one is flagged. Re
 
 - Run `node engine.js file.csv` for commas and a first-column key. Use `node engine.js file.csv ";" code` for a semicolon delimiter and a key named code.
 - [The parser](engine.js) handles quoted delimiters, escaped double quotes and multiline fields. Headers must be unique and nonempty.
-- Values are trimmed for validation. Empty values, inconsistent row widths and duplicate keys are flagged. Headers ending in email or date trigger a basic email format check or calendar validation in YYYY-MM-DD format.
+- Values are trimmed for validation. Empty values, inconsistent row widths and duplicate keys are flagged. Headers ending in email trigger a basic format check. Calendar validation (YYYY-MM-DD) applies to date, separated names like start_date and suffixes like startDate or STARTDATE. A word like candidate is left alone. Use a single delimiter other than a quote or line break.
 
 | Exit | Meaning |
 | --- | --- |
