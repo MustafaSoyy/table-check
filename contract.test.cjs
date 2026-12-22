@@ -32,3 +32,8 @@ test('audit piped data with custom delimiter and key', () => {
   assert.equal(result.status,1)
   assert.equal(JSON.parse(result.stdout).flagged,1)
 })
+
+test('direct audit rejects invalid text and key types', () => {
+  for (const input of [null, 42, [], {}]) assert.throws(() => parseCSV(input), /Expected CSV text/)
+  assert.throws(() => audit('id\n1', ',', 42), /text key column/)
+})
