@@ -2,6 +2,7 @@
 function parseCSV(text, delimiter = ',') {
   if (typeof delimiter !== 'string' || delimiter.length !== 1 || /["\r\n]/.test(delimiter))
     throw new Error('Use one delimiter character other than a quote or line break');
+  if (typeof text !== 'string') throw new TypeError('Expected CSV text');
   text = text.replace(/^\uFEFF/, '');
   const rows = [];
   let row = [], field = '', quoted = false, closed = false;
@@ -29,6 +30,7 @@ function parseCSV(text, delimiter = ',') {
 }
 
 function audit(text, delimiter = ',', key = '') {
+  if (typeof key !== 'string') throw new TypeError('Expected a text key column');
   const [header, ...rows] = parseCSV(text, delimiter);
   if (!header || !rows.length) throw new Error('Include a header and at least one data row');
   const names = header.map(s => s.trim());
